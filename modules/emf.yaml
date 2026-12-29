@@ -1,0 +1,12 @@
+# Rough draft, untested. What the module does and what to expect without it. No calibration or coding details.
+module: emf
+name: Electromechanical parking brake (EMF)
+bus:
+- PT-CAN
+needed_by_dde: unknown
+what: []
+notes:
+- Carries a PT-CAN terminating resistor (with DSC). See docs/MODULES.md.
+sources:
+- https://archive.org/download/BMWTechnicalTrainingDocuments/ST605%20E70%20Complete%20Vehicle/03a_E70%20Voltage%20Supply%20and%20Bus.pdf
+expected_faults_without_it: none identified yet; check on a bench boot

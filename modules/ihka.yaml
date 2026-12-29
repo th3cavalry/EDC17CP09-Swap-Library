@@ -1,0 +1,23 @@
+# Rough draft, untested. What the module does and what to expect without it. No calibration or coding details.
+module: ihka
+name: Automatic climate control (IHKA)
+bus:
+- K-CAN
+needed_by_dde: true
+what:
+- id: 437
+  name: HeatFlow_LoadTorqueClimate
+  note: A/C load / compressor torque
+risk: Low. Idle-up / compressor control without this message is unknown.
+open_questions:
+- How does the DDE decide A/C compressor on/off without the message?
+sources:
+- https://forum.btcf.fi/filedata/fetch?id=4858215
+- https://www.e90post.com/forums/showthread.php?t=1968857
+expected_faults_without_it:
+- code: 4BF3
+  confidence: listed
+- code: 4BF2
+  confidence: guess
+- code: 4BF7
+  confidence: weak-guess

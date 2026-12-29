@@ -1,0 +1,28 @@
+# Rough draft, untested. What the module does and what to expect without it. No calibration or coding details.
+module: szl
+name: Steering column switch cluster (cruise stalk, wheel buttons)
+bus:
+- F-CAN
+- K-CAN
+needed_by_dde: true
+what:
+- id: 404
+  name: CruiseControlStalk
+- id: 470
+  name: SteeringButtons
+  confidence: dbc
+risk: Low. Brake/clutch cancel inputs may be wired to the DDE; confirm on the pin list if cruise is wanted.
+open_questions:
+- Are 4C00-4C02 faults of the same message (timeout, checksum, counter) or of different ones?
+sources:
+- https://forum.btcf.fi/filedata/fetch?id=4858215
+- https://github.com/dzid26/opendbc-BMW-E8x-E9x
+expected_faults_without_it:
+- code: 4C03
+  confidence: listed
+- code: 4C00
+  confidence: guess
+- code: 4C01
+  confidence: guess
+- code: 4C02
+  confidence: guess

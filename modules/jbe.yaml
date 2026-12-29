@@ -1,0 +1,29 @@
+# Rough draft, untested. What the module does and what to expect without it. No calibration or coding details.
+module: jbe
+name: Junction box electronics (K-CAN to PT-CAN gateway)
+bus:
+- K-CAN
+- PT-CAN
+needed_by_dde: true
+what:
+- The JBE forwards body-module frames to PT-CAN unchanged (bimmerforums E90 CAN project). Removing it
+  removes every one of them at once.
+- id: 404
+  name: CruiseControlStalk
+  from: SZL
+- id: 437
+  name: HeatFlow_LoadTorqueClimate
+  from: IHKA
+- id: 470
+  name: SteeringButtons
+  from: SZL
+  confidence: dbc
+risk: Medium. Brake-light switch, terminal status and similar may come through the JBE; some may be wired
+  instead. Check the DDE pin list.
+open_questions:
+- Which functions does the DDE take from the JBE besides cruise and A/C?
+sources:
+- https://forum.btcf.fi/filedata/fetch?id=4858215
+- https://www.bimmerforums.com/forum/showthread.php?p=29303301
+- https://www.bimmerforums.com/forum/showthread.php?p=29386828
+expected_faults_without_it: none identified yet; check on a bench boot

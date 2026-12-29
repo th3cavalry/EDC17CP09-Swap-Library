@@ -1,0 +1,10 @@
+# Rough draft, untested. What the module does and what to expect without it. No calibration or coding details.
+module: combox
+name: ComBox / telematics
+bus:
+- K-CAN
+- MOST
+needed_by_dde: false
+what: []
+sources: []
+expected_faults_without_it: none identified yet; check on a bench boot

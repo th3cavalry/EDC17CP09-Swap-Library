@@ -1,0 +1,48 @@
+# Rough draft, untested. What the module does and what to expect without it. No calibration or coding details.
+module: dsc
+name: Dynamic Stability Control (ABS / traction / stability)
+bus:
+- PT-CAN
+- F-CAN
+needed_by_dde: true
+also_needed_by:
+- EGS
+- CAS
+- ACSM
+- VTG
+- EMF
+what:
+- id: 416
+  name: Speed
+  confidence: dbc
+- id: 206
+  name: WheelSpeeds
+  confidence: dbc
+- id: 414
+  name: StatusDSC_KCAN
+  confidence: dbc
+- id: 196
+  name: SteeringAngle
+  confidence: fault-list
+  note: other DDE variants log a fault for it
+- id: 182
+  name: Torque_request_DSC
+  confidence: dbc
+  note: engine torque cut for traction/stability; the DDE accepts it, nothing requires it
+risk: Medium to high. Vehicle speed is used by many functions. If the DDE needs a speed value rather than
+  just no fault, it has to be supplied instead of disabled.
+notes:
+- DSC and EMF carry the PT-CAN terminating resistors in the E70. See docs/MODULES.md.
+open_questions:
+- Does the DDE run normally with no speed signal, or does it limit anything?
+sources:
+- https://forum.btcf.fi/filedata/fetch?id=4858215
+- https://g42.bimmerpost.com/forums/showthread.php?p=29547823
+- https://github.com/dzid26/opendbc-BMW-E8x-E9x
+- https://archive.org/download/BMWTechnicalTrainingDocuments/ST605%20E70%20Complete%20Vehicle/03a_E70%20Voltage%20Supply%20and%20Bus.pdf
+expected_faults_without_it:
+- code: 3F62
+  confidence: listed
+others_that_complain_without_dsc:
+- 'ACSM: no vehicle speed from DSC (fault 93FB in published lists)'
+- 'CAS: road-speed signal faults (A0B5, A118)'

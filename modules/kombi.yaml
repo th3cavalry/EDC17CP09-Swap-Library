@@ -1,0 +1,32 @@
+# Rough draft, untested. What the module does and what to expect without it. No calibration or coding details.
+module: kombi
+name: Instrument cluster (KOMBI)
+bus:
+- PT-CAN
+- K-CAN
+needed_by_dde: true
+what:
+- id: 436
+  name: STAT_KOMBI
+  note: cluster status; published fault list names 4992 for it
+- id: 714
+  name: Outside_temperature
+  confidence: dbc
+  note: ambient temperature; DDE use unconfirmed
+- id: 759
+  name: Units
+  confidence: dbc
+risk: Low. Ambient temperature from the cluster may feed an air-density correction; check after the change.
+open_questions:
+- Does 4991/4993 really belong to 0x1B4 (checksum/counter), or to another cluster message?
+- Does the DDE use 0x2CA ambient temperature?
+sources:
+- https://forum.btcf.fi/filedata/fetch?id=4858215
+- https://github.com/dzid26/opendbc-BMW-E8x-E9x
+expected_faults_without_it:
+- code: 4992
+  confidence: listed
+- code: 4991
+  confidence: guess
+- code: 4993
+  confidence: guess

@@ -1,0 +1,24 @@
+# Rough draft, untested. What the module does and what to expect without it. No calibration or coding details.
+module: acsm
+name: Crash safety module (ACSM)
+bus:
+- PT-CAN
+needed_by_dde: unknown
+what:
+- id: 309
+  name: CrashDisconnectControl
+  confidence: dbc
+- id: 510
+  name: Crash
+  confidence: dbc
+- id: 215
+  name: Alive_Counter_Security
+  confidence: dbc
+safety_note: 'The crash message is how a BMW cuts fuel in a crash. Without the ACSM nothing does. If you
+  remove it, fit a separate fuel cut (inertia switch or kill switch).
+
+  '
+risk: Safety item, not a drivability one.
+sources:
+- https://github.com/dzid26/opendbc-BMW-E8x-E9x
+expected_faults_without_it: none identified yet; check on a bench boot
