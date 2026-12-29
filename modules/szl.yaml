@@ -12,6 +12,9 @@ what:
   name: SteeringButtons
   confidence: dbc
 risk: Low. Brake/clutch cancel inputs may be wired to the DDE; confirm on the pin list if cruise is wanted.
+notes:
+- A swap can keep its own cruise stalk by translating it to 0x194 (counter and checksum included).
+- S544 brake function relies on stability control; do not expect it without the DSC.
 open_questions:
 - Are 4C00-4C02 faults of the same message (timeout, checksum, counter) or of different ones?
 sources:

@@ -10,7 +10,7 @@ A missing module leaves a fault in the DDE. Each one has to be kept, emulated, o
 |---|---|---|---|
 | KOMBI (cluster) | 4992 | Outside temperature may feed air-density correction | [kombi](../modules/kombi.yaml) |
 | JBE (body gateway) | 4C03, 4BF3 and others | Every body-module message goes with it | [jbe](../modules/jbe.yaml) |
-| IHKA (climate) | 4BF3 | A/C idle-up and compressor behaviour unknown | [ihka](../modules/ihka.yaml) |
+| IHKA (climate) | 4BF3 | A/C idle-up unknown; compressor clutch and valve need another driver | [ihka](../modules/ihka.yaml) |
 | SZL (cruise stalk) | 4C03 | Cruise control | [szl](../modules/szl.yaml) |
 | DSC (ABS / traction) | 3F62 | Vehicle speed | [dsc](../modules/dsc.yaml) |
 | EKP (fuel pump control) | 49B8 | Possibly fuel delivery. High risk | [ekp](../modules/ekp.yaml) |

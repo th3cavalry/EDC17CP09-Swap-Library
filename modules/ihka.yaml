@@ -9,6 +9,9 @@ what:
   name: HeatFlow_LoadTorqueClimate
   note: A/C load / compressor torque
 risk: Low. Idle-up / compressor control without this message is unknown.
+notes:
+- On the E70 the IHKA and junction box run the compressor (clutch and control valve), not the DDE. The DDE can veto it.
+- The 35d compressor is clutched and has a control valve. A swap needs something to drive both.
 open_questions:
 - How does the DDE decide A/C compressor on/off without the message?
 sources:
