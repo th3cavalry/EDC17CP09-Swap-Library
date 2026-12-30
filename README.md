@@ -12,6 +12,7 @@ It does not include software changes, coding, immobiliser / EWS work, flash file
 |---|---|
 | [docs/MODULES.md](docs/MODULES.md) | Modules the DDE expects, their fault codes and the risks of removing them |
 | [docs/WIRING_E70_DDE7_US.md](docs/WIRING_E70_DDE7_US.md) | DDE connector pinouts and power supply |
+| [docs/WIRE_COLOURS_E70_DDE7_US.md](docs/WIRE_COLOURS_E70_DDE7_US.md) | DDE wire colours and power feed |
 | [modules/](modules) | One file per module, with sources |
 | [data/dfc_known.yaml](data/dfc_known.yaml) | Fault codes with a published meaning |
 
